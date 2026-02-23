@@ -1,0 +1,33 @@
+{
+    "manifest_version": 3,
+    "name": "Auto Apply Agent",
+    "version": "1.0",
+    "permissions": [
+        "scripting",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "https://jobs.lever.co/*",
+        "http://localhost:8000/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://jobs.lever.co/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+  {
+    "resources": ["resume.pdf"],
+    "matches": ["https://jobs.lever.co/*"]
+  }
+]
+}

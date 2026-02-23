@@ -1,0 +1,46 @@
+glassdoor.py:72:SB
+--------------------------------------------------------------------
+Last Page: https://jobs.lever.co/ekimetrics/d9d64766-3d42-4ba9-94d4-f74cdaf20065/apply
+ Duration: 9.03s
+  Browser: Chrome 145.0.7632.109
+   Driver: chromedriver 145.0.7632.77
+Timestamp: 1771865446  (Unix Timestamp)
+     Date: Monday, February 23, 2026
+     Time: 11:50:46 AM  (EDT, UTC-04:00)
+--------------------------------------------------------------------
+Traceback:
+  Traceback (most recent call last):
+  File "/Users/tristan/ats-autofill-extension/glassdoor.py", line 74, in <module>
+    fill_lever_application(sb, job_url)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/tristan/ats-autofill-extension/glassdoor.py", line 29, in fill_lever_application
+    templates = sb.execute_script("""
+        const inputs = [...document.querySelectorAll('input[name*="[baseTemplate]"]')];
+    ...<3 lines>...
+        }).filter(Boolean);
+    """)
+  File "/Users/tristan/ats-autofill-extension/.venv/lib/python3.13/site-packages/seleniumbase/fixtures/base_case.py", line 3494, in execute_script
+    return self.cdp.evaluate(script)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/tristan/ats-autofill-extension/.venv/lib/python3.13/site-packages/seleniumbase/core/sb_cdp.py", line 1111, in evaluate
+    return self.loop.run_until_complete(self.page.evaluate(expression))
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/tristan/ats-autofill-extension/.venv/lib/python3.13/site-packages/seleniumbase/undetected/cdp_driver/tab.py", line 706, in evaluate
+    raise ProtocolException(errors)
+seleniumbase.undetected.cdp_driver.connection.ProtocolException: 
+exceptionId: 1
+text: Uncaught
+lineNumber: 1
+columnNumber: 8
+scriptId: 59
+exception: 
+	type: object
+	subtype: error
+	className: SyntaxError
+	description: SyntaxError: Illegal return statement
+	objectId: -3277034687309628932.1.10
+
+
